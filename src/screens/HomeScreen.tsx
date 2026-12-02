@@ -5,6 +5,7 @@ import Avatar from '../components/Avatar';
 import GrupoCard from '../components/GrupoCard';
 import StatCard from '../components/StatCard';
 import { GRUPOS } from '../data/grupos';
+import { useAuthStore } from '../store/useAuthStore';
 import { useMaterialsStore } from '../store/useMaterialsStore';
 import { useNinosStore } from '../store/useNinosStore';
 import { blockCard, blocks, colors, font, pressedBlock, radius, spacing } from '../theme';
@@ -15,6 +16,8 @@ export default function HomeScreen({ navigation }: RootTabScreenProps<'InicioTab
   const materials = useMaterialsStore((s) => s.materials);
   const ninos = useNinosStore((s) => s.ninos);
   const insets = useSafeAreaInsets();
+  const user = useAuthStore((s) => s.user);
+  const inicial = (user?.firstName?.[0] ?? user?.username?.[0] ?? '?').toUpperCase();
 
   const gruposEnCurso = GRUPOS.filter((o) => o.estado === 'activo');
   const stockBajo = materials.filter((m) => m.stock <= m.minStock);
@@ -27,9 +30,18 @@ export default function HomeScreen({ navigation }: RootTabScreenProps<'InicioTab
     <ScrollView style={styles.screen} contentContainerStyle={styles.content} showsVerticalScrollIndicator={false}>
       <View style={[styles.hero, { height: 190 + insets.top }]}>
         <Image source={require('../../assets/hero.png')} style={styles.heroImage} resizeMode="cover" />
+        <Pressable
+          style={[styles.profileButton, { top: insets.top + spacing.sm }]}
+          onPress={() => navigation.navigate('PerfilTab')}
+          accessibilityRole="button"
+          accessibilityLabel="Abrir mi perfil"
+        >
+          <Text style={styles.profileInitial}>{inicial}</Text>
+        </Pressable>
       </View>
 
       <View style={styles.welcome}>
+        {!!user && <Text style={styles.greeting}>Hola, {user.firstName || user.username} 👋</Text>}
         <Text style={styles.title}>Jardín Infantil Semillitas</Text>
         <Text style={styles.date}>{fechaCorta()}</Text>
         <View style={styles.attendance}>
@@ -104,6 +116,20 @@ const styles = StyleSheet.create({
   screen: { flex: 1, backgroundColor: colors.bg },
   content: { paddingBottom: spacing.xxl },
   hero: { borderBottomLeftRadius: 32, borderBottomRightRadius: 32, overflow: 'hidden' },
+  profileButton: {
+    position: 'absolute',
+    right: spacing.lg,
+    width: 44,
+    height: 44,
+    borderRadius: 22,
+    backgroundColor: blocks.blue.main,
+    borderBottomWidth: 4,
+    borderBottomColor: blocks.blue.dark,
+    alignItems: 'center',
+    justifyContent: 'center',
+  },
+  profileInitial: { fontSize: font.lg, fontWeight: '800', color: blocks.blue.onMain },
+  greeting: { fontSize: font.md, fontWeight: '700', color: colors.muted },
   heroImage: { ...StyleSheet.absoluteFill, width: '100%', height: '100%' },
   welcome: { ...blockCard, marginHorizontal: spacing.lg, marginTop: -36, padding: spacing.lg, gap: 2 },
   title: { fontSize: font.xl, fontWeight: '800', color: colors.ink },

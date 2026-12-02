@@ -1,8 +1,17 @@
-# Jardín Infantil Semillitas - Semana 07: Persistencia local
+# Jardín Infantil Semillitas - Semana 08: Autenticación
 
 Bootcamp React Native (bc-reactnative) - Dominio: **Jardín infantil privado**.
 
 ## Qué incluye esta semana
+
+- **Login y registro** con React Hook Form + Zod (API de pruebas `dummyjson.com`).
+- **Tokens en SecureStore** y sesión guardada con Zustand `persist` + `partialize`.
+- **Navegación condicional**: Login/Registro o las pestañas de la app según la sesión.
+- **Perfil** de la persona autenticada y **cerrar sesión** (perfil y Ajustes).
+- **Renovación automática del token** con un interceptor de Axios ante un 401.
+- Detalle y pasos en `docs/semana-08-autenticacion.md`.
+
+## De la semana 7
 
 - **MMKV**: preferencias de la lista de avisos (orden, modo compacto, avisos por página).
 - **AsyncStorage**: copia local de los avisos para verlos sin internet (con banner de "sin conexión").
@@ -46,4 +55,4 @@ que 100) no existen en el servidor, así que al editarlos solo se actualiza el c
 
 ## Siguiente semana
 
-Semana 8: autenticación.
+Semana 9: animaciones básicas.

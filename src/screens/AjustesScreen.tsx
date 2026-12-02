@@ -12,8 +12,10 @@ import FormField from '../components/FormField';
 import SubmitButton from '../components/SubmitButton';
 import { OPCIONES_POR_PAGINA, usePreferences, type OrdenAvisos } from '../hooks/usePreferences';
 import { pinSchema, type PinFormData } from '../schemas/pinSchema';
+import { useAuthStore } from '../store/useAuthStore';
 import { borrarCacheDeAvisos } from '../storage/avisosCache';
 import { blockCard, blocks, colors, font, radius, spacing } from '../theme';
+import type { AvisosStackScreenProps } from '../types/navigation';
 
 // Las claves de SecureStore solo admiten letras, números, ".", "-" y "_".
 const PIN_KEY = 'jardin.pin_direccion';
@@ -24,7 +26,9 @@ const ETIQUETAS_ORDEN: Record<OrdenAvisos, string> = {
   za: 'Z → A',
 };
 
-export default function AjustesScreen() {
+export default function AjustesScreen({ navigation }: AvisosStackScreenProps<'Ajustes'>) {
+  const user = useAuthStore((s) => s.user);
+  const logout = useAuthStore((s) => s.logout);
   const { ordenAvisos, setOrdenAvisos, modoCompacto, setModoCompacto, avisosPorPagina, setAvisosPorPagina } =
     usePreferences();
 
@@ -83,6 +87,13 @@ export default function AjustesScreen() {
     ]);
   };
 
+  const cerrarSesion = () => {
+    Alert.alert('Cerrar sesión', '¿Seguro que quieres salir?', [
+      { text: 'Cancelar', style: 'cancel' },
+      { text: 'Salir', style: 'destructive', onPress: () => void logout() },
+    ]);
+  };
+
   const borrarCopiaLocal = () => {
     Alert.alert(
       'Borrar copia local',
@@ -103,8 +114,31 @@ export default function AjustesScreen() {
 
   return (
     <ScrollView style={styles.screen} contentContainerStyle={styles.content} keyboardShouldPersistTaps="handled">
+      {/* ── Cuenta (semana 8) ──────────────────────────────── */}
+      <Text style={styles.sectionTitle}>Mi cuenta</Text>
+      <View style={styles.card}>
+        <Text style={styles.label}>{user ? `${user.firstName} ${user.lastName}`.trim() || user.username : 'Sin sesión'}</Text>
+        <Text style={styles.desc}>{user?.email ?? ''}</Text>
+        <View style={styles.rowButtons}>
+          <Pressable
+            style={[styles.outlineButton, styles.flex]}
+            onPress={() => navigation.navigate('PerfilTab')}
+            accessibilityRole="button"
+          >
+            <Text style={styles.outlineButtonText}>Ver perfil</Text>
+          </Pressable>
+          <Pressable
+            style={[styles.outlineButton, styles.flex, styles.danger]}
+            onPress={cerrarSesion}
+            accessibilityRole="button"
+          >
+            <Text style={[styles.outlineButtonText, { color: colors.warn }]}>Cerrar sesión</Text>
+          </Pressable>
+        </View>
+      </View>
+
       {/* ── MMKV ───────────────────────────────────────────── */}
-      <Text style={styles.sectionTitle}>Cómo se ven los avisos</Text>
+      <Text style={[styles.sectionTitle, styles.sectionGap]}>Cómo se ven los avisos</Text>
       <Text style={styles.hint}>Estos cambios se guardan solos, al instante.</Text>
 
       <View style={[styles.card, styles.rowBetween]}>

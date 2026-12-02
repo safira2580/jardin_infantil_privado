@@ -2,6 +2,7 @@ import { Ionicons } from '@expo/vector-icons';
 import { createBottomTabNavigator } from '@react-navigation/bottom-tabs';
 import ContactoScreen from '../screens/ContactoScreen';
 import HomeScreen from '../screens/HomeScreen';
+import PerfilScreen from '../screens/PerfilScreen';
 import { blocks, colors } from '../theme';
 import type { RootTabParamList } from '../types/navigation';
 import AvisosStack from './AvisosStack';
@@ -20,6 +21,7 @@ const ICONS: Record<keyof RootTabParamList, { active: IconName; inactive: IconNa
   MaterialesTab: { active: 'color-palette', inactive: 'color-palette-outline' },
   AvisosTab: { active: 'megaphone', inactive: 'megaphone-outline' },
   ContactoTab: { active: 'call', inactive: 'call-outline' },
+  PerfilTab: { active: 'person', inactive: 'person-outline' },
 };
 
 export default function RootTabs() {
@@ -48,6 +50,20 @@ export default function RootTabs() {
           title: 'Contacto',
           headerShown: true,
           headerTitle: 'Contacto',
+          headerShadowVisible: false,
+          headerStyle: { backgroundColor: colors.bg },
+          headerTintColor: colors.ink,
+          headerTitleStyle: { fontWeight: '800', fontSize: 20 },
+        }}
+      />
+      <Tab.Screen
+        name="PerfilTab"
+        component={PerfilScreen}
+        options={{
+          title: 'Mi perfil',
+          tabBarButton: () => null, // no ocupa un lugar en la barra
+          headerShown: true,
+          headerTitle: 'Mi perfil',
           headerShadowVisible: false,
           headerStyle: { backgroundColor: colors.bg },
           headerTintColor: colors.ink,

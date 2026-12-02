@@ -26,6 +26,11 @@ export type AvisosStackParamList = {
   Ajustes: undefined;
 };
 
+export type AuthStackParamList = {
+  Login: undefined;
+  Register: undefined;
+};
+
 export type RootTabParamList = {
   InicioTab: undefined;
   GruposTab: NavigatorScreenParams<GruposStackParamList>;
@@ -33,6 +38,7 @@ export type RootTabParamList = {
   MaterialesTab: NavigatorScreenParams<MaterialesStackParamList>;
   AvisosTab: NavigatorScreenParams<AvisosStackParamList>;
   ContactoTab: undefined;
+  PerfilTab: undefined; // oculta en la barra: se abre desde Inicio y Ajustes
 };
 
 export type RootTabScreenProps<T extends keyof RootTabParamList> = BottomTabScreenProps<RootTabParamList, T>;
@@ -56,3 +62,5 @@ export type AvisosStackScreenProps<T extends keyof AvisosStackParamList> = Compo
   NativeStackScreenProps<AvisosStackParamList, T>,
   BottomTabScreenProps<RootTabParamList>
 >;
+
+export type AuthStackScreenProps<T extends keyof AuthStackParamList> = NativeStackScreenProps<AuthStackParamList, T>;
