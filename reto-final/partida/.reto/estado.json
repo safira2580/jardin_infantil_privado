@@ -1,0 +1,51 @@
+{
+  "version": 1,
+  "dominio": "Jardin infantil privado",
+  "slug": "jardin-infantil-privado",
+  "entidad": {
+    "tipo": "estudiante",
+    "Tipo": "Estudiante",
+    "coleccion": "estudiantes",
+    "Coleccion": "Estudiantes",
+    "texto": "acudiente",
+    "numero": "edad",
+    "categoria": "salon",
+    "opciones": [
+      "sala cuna",
+      "prejardin",
+      "jardin"
+    ]
+  },
+  "variantes": {
+    "1": 0,
+    "2": 1,
+    "3": 1,
+    "4": 2,
+    "5": 2,
+    "6": 0,
+    "7": 0,
+    "8": 2
+  },
+  "puerto": 4258,
+  "usuario": "capitan",
+  "clave": "rescate-4192",
+  "secreto": "be6058f5dcedd02e121d49c7b8b10f6ba0a8421a1ab2bf67",
+  "inicio": 1796414246874,
+  "misiones": {
+    "1": 1796423802925,
+    "2": 1796423802945,
+    "3": 1796423844821,
+    "4": 1796423844847,
+    "5": 1796423844868,
+    "6": 1796423844889,
+    "7": 1796423844914,
+    "8": 1796423844934,
+    "9": 1796426507863
+  },
+  "pistas": {},
+  "jefe": {
+    "inicio": 1796424194304,
+    "fin": 1796426507863
+  },
+  "expiraAntesDe": 1796423284313
+}
