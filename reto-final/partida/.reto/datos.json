@@ -1,0 +1,177 @@
+[
+  {
+    "id": 1,
+    "nombre": "Estudiante Sutil",
+    "acudiente": "Acudiente E",
+    "edad": 23,
+    "salon": "sala cuna"
+  },
+  {
+    "id": 2,
+    "nombre": "Estudiante Alegre",
+    "acudiente": "Acudiente F",
+    "edad": 50,
+    "salon": "prejardin"
+  },
+  {
+    "id": 3,
+    "nombre": "Estudiante Veloz",
+    "acudiente": "Acudiente F",
+    "edad": 8,
+    "salon": "jardin"
+  },
+  {
+    "id": 4,
+    "nombre": "Estudiante Tenaz",
+    "acudiente": "Acudiente F",
+    "edad": 13,
+    "salon": "sala cuna"
+  },
+  {
+    "id": 5,
+    "nombre": "Estudiante Elegante",
+    "acudiente": "Acudiente F",
+    "edad": 15,
+    "salon": "prejardin"
+  },
+  {
+    "id": 6,
+    "nombre": "Estudiante Fugaz",
+    "acudiente": "Acudiente B",
+    "edad": 61,
+    "salon": "jardin"
+  },
+  {
+    "id": 7,
+    "nombre": "Estudiante Gigante",
+    "acudiente": "Acudiente E",
+    "edad": 66,
+    "salon": "sala cuna"
+  },
+  {
+    "id": 8,
+    "nombre": "Estudiante Valiente",
+    "acudiente": "Acudiente D",
+    "edad": 59,
+    "salon": "prejardin"
+  },
+  {
+    "id": 9,
+    "nombre": "Estudiante Noble",
+    "acudiente": "Acudiente C",
+    "edad": 53,
+    "salon": "jardin"
+  },
+  {
+    "id": 10,
+    "nombre": "Estudiante Brillante",
+    "acudiente": "Acudiente C",
+    "edad": 64,
+    "salon": "sala cuna"
+  },
+  {
+    "id": 11,
+    "nombre": "Estudiante Ágil",
+    "acudiente": "Acudiente A",
+    "edad": 88,
+    "salon": "prejardin"
+  },
+  {
+    "id": 12,
+    "nombre": "Estudiante Libre",
+    "acudiente": "Acudiente D",
+    "edad": 91,
+    "salon": "jardin"
+  },
+  {
+    "id": 13,
+    "nombre": "Estudiante Estelar",
+    "acudiente": "Acudiente F",
+    "edad": 15,
+    "salon": "sala cuna"
+  },
+  {
+    "id": 14,
+    "nombre": "Estudiante Firme",
+    "acudiente": "Acudiente A",
+    "edad": 50,
+    "salon": "prejardin"
+  },
+  {
+    "id": 15,
+    "nombre": "Estudiante Leal",
+    "acudiente": "Acudiente C",
+    "edad": 10,
+    "salon": "jardin"
+  },
+  {
+    "id": 16,
+    "nombre": "Estudiante Feliz",
+    "acudiente": "Acudiente E",
+    "edad": 43,
+    "salon": "sala cuna"
+  },
+  {
+    "id": 17,
+    "nombre": "Estudiante Feroz",
+    "acudiente": "Acudiente C",
+    "edad": 40,
+    "salon": "prejardin"
+  },
+  {
+    "id": 18,
+    "nombre": "Estudiante Turbo",
+    "acudiente": "Acudiente B",
+    "edad": 83,
+    "salon": "jardin"
+  },
+  {
+    "id": 19,
+    "nombre": "Estudiante Genial",
+    "acudiente": "Acudiente E",
+    "edad": 97,
+    "salon": "sala cuna"
+  },
+  {
+    "id": 20,
+    "nombre": "Estudiante Elegante",
+    "acudiente": "Acudiente F",
+    "edad": 68,
+    "salon": "prejardin"
+  },
+  {
+    "id": 21,
+    "nombre": "oscar",
+    "acudiente": "milena",
+    "edad": 23,
+    "salon": "jardin"
+  },
+  {
+    "id": 22,
+    "nombre": "asAS",
+    "acudiente": "as",
+    "edad": 1123,
+    "salon": "prejardin"
+  },
+  {
+    "id": 23,
+    "nombre": "alejandra",
+    "acudiente": "mateo",
+    "edad": 31,
+    "salon": "jardin"
+  },
+  {
+    "id": 24,
+    "nombre": "julian",
+    "acudiente": "miguel",
+    "edad": 25,
+    "salon": "sala cuna"
+  },
+  {
+    "id": 25,
+    "nombre": "dsad",
+    "acudiente": "agga",
+    "edad": 513,
+    "salon": "prejardin"
+  }
+]
